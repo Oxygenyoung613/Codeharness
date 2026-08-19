@@ -12,7 +12,7 @@ scrape_configs:
       type: Bearer
       credentials_file: /run/secrets/paicli_runtime_metrics_key
     static_configs:
-      # Docker Compose topology: Prometheus and PaiCLI share the default Compose network.
-      # For a host-native PaiCLI process, use 127.0.0.1:8080 instead.
+      # Docker Compose topology: Prometheus and CodeHarness share the default Compose network.
+      # For a host-native CodeHarness process, use 127.0.0.1:8080 instead.
       - targets:
           - paicli:8080

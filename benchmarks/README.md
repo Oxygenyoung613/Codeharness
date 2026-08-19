@@ -1,4 +1,4 @@
-# PaiCLI 工作流基准测试
+# CodeHarness 工作流基准测试
 
 本目录固化两组不进入生产构建的基准程序，用于复现可靠工作流的端到端性能、Artifact Gate 故障注入和中断步骤恢复能力。历史结果见 [`results/benchmark-2026-08.md`](results/benchmark-2026-08.md)。
 

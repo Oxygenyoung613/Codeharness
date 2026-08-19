@@ -1,4 +1,4 @@
-# PaiCLI Runtime 服务化与可观测性补齐方案
+# CodeHarness Runtime 服务化与可观测性补齐方案
 
 > 状态：历史审计提案；Phase 0～3 及单机增强已实施，当前交付状态请以仓库根目录 `../runtime-productionization-completion-plan.md`、README 和代码为准  
 > 审计日期：2026-08-10  
@@ -298,8 +298,8 @@ observability/
 ```
 
 2. 推荐提供两个明确拓扑：
-   - 本机模式：PaiCLI 与 Prometheus 都在宿主机，抓取 `127.0.0.1`；
-   - Compose 模式：PaiCLI、Prometheus、Grafana 位于同一容器网络，避免依赖 `host.docker.internal → loopback` 的平台特性。
+   - 本机模式：CodeHarness 与 Prometheus 都在宿主机，抓取 `127.0.0.1`；
+   - Compose 模式：CodeHarness、Prometheus、Grafana 位于同一容器网络，避免依赖 `host.docker.internal → loopback` 的平台特性。
 3. Secret 使用只读挂载或 Docker Secret，不提交真实 Token，不写入镜像。
 4. 增加告警：
    - TargetDown；
@@ -314,7 +314,7 @@ observability/
 #### 验收
 
 - `promtool check config` 和 `promtool check rules` 通过。
-- `docker compose up -d` 后 Prometheus Targets 显示 PaiCLI `UP`，且不是只验证 DNS。
+- `docker compose up -d` 后 Prometheus Targets 显示 CodeHarness `UP`，且不是只验证 DNS。
 - Grafana Data Source Health 通过，Dashboard 自动出现，无手工导入和 Query Error。
 - 执行一条真实 Workflow 后，提交数、终态数、Gate、LLM 和恢复指标按预期增长。
 - 每条告警都有故障注入测试，能够进入 Pending/Firing 并在恢复后消退。

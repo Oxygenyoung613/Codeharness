@@ -5,7 +5,7 @@ import com.paicli.workflow.model.StepAction;
 
 import java.util.Map;
 
-/** Executes a frozen workflow step through the shared PaiCLI agent and tool registry. */
+/** Executes a frozen workflow step through the shared CodeHarness agent and tool registry. */
 public final class PaiCliStepExecutor implements StepExecutor {
     private final Agent agent;
 

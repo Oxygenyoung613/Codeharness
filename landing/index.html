@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PaiCLI — Java Agent CLI</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>π</text></svg>">
+<title>CodeHarness — Java Agent CLI</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -664,22 +663,21 @@ a { color: inherit; text-decoration: none; }
 <!-- NAV -->
 <nav class="nav" id="nav">
   <div class="nav-brand">
-    <span class="nav-pi">π</span>
-    PaiCLI
+    CodeHarness
   </div>
   <div class="nav-links">
     <a href="#features">功能</a>
     <a href="#modes">模式</a>
     <a href="#models">模型</a>
     <a href="#safety">安全</a>
-    <a href="https://paicoding.com/ai-agent-projects-guide" class="nav-cta">获取源码</a>
+    <a href="../README.md" class="nav-cta">项目文档</a>
   </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
   <h1 class="hero-title">
-    <span class="pi">π</span> PaiCLI
+    CodeHarness
   </h1>
   <p class="hero-subtitle">
     面向开发者的 Java Agent CLI，从 ReAct 到 Multi-Agent，21 期迭代打造的编程助手。
@@ -692,12 +690,12 @@ a { color: inherit; text-decoration: none; }
   </div>
 
   <div class="hero-links">
-    <a href="https://paicoding.com/ai-agent-projects-guide" class="hero-link">
+    <a href="../README.md" class="hero-link">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
       获取源码
     </a>
-    <a href="https://paicoding.com/column/paicli" class="hero-link">教程</a>
-    <a href="https://paicoding.com/paicli-learning-path" class="hero-link">学习路线</a>
+    <a href="../README.md" class="hero-link">项目文档</a>
+    <a href="../ROADMAP.md" class="hero-link">学习路线</a>
   </div>
 
   <!-- Terminal -->
@@ -714,7 +712,7 @@ a { color: inherit; text-decoration: none; }
 <!-- FEATURES -->
 <section class="section section-center" id="features">
   <div class="section-label reveal">Core Features</div>
-  <h2 class="section-title reveal">为什么选择 PaiCLI</h2>
+  <h2 class="section-title reveal">为什么选择 CodeHarness</h2>
   <p class="section-desc reveal">每一期迭代都在解决真实痛点，从智能对话到多 Agent 协作。</p>
 
   <div class="features">
@@ -867,7 +865,7 @@ a { color: inherit; text-decoration: none; }
     </div>
     <div class="arch-arrow">→</div>
     <div class="arch-node primary">
-      π PaiCLI Agent
+      CodeHarness Agent
       <div class="arch-sub">ReAct · Plan · Multi-Agent</div>
     </div>
     <div class="arch-arrow">→</div>
@@ -936,12 +934,12 @@ a { color: inherit; text-decoration: none; }
 
   <div class="install-cmd reveal" style="margin-top: 40px;" onclick="copyInstall()">
     <span class="install-prefix">>_</span>
-    <span>curl -fsSL https://raw.githubusercontent.com/itwanger/paicli/main/install.sh | bash</span>
+    <span>mvn clean package</span>
     <span class="install-copy">复制</span>
   </div>
 
   <div class="hero-links reveal" style="margin-top: 32px;">
-    <a href="https://paicoding.com/ai-agent-projects-guide" class="hero-link">
+    <a href="../README.md" class="hero-link">
       <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
       获取源码
     </a>
@@ -950,13 +948,13 @@ a { color: inherit; text-decoration: none; }
 
 <!-- FOOTER -->
 <footer class="footer">
-  <div class="footer-brand">π PaiCLI</div>
+  <div class="footer-brand">CodeHarness</div>
   <div class="footer-links">
-    <a href="https://paicoding.com/ai-agent-projects-guide">获取源码</a>
-    <a href="https://paicoding.com/column/paicli">教程</a>
-    <a href="https://paicoding.com/paicli-learning-path">学习路线</a>
+    <a href="../README.md">项目文档</a>
+    <a href="../ROADMAP.md">路线图</a>
+    <a href="../AGENTS.md">开发指南</a>
   </div>
-  <div class="footer-copy">Built with Java 17 · Powered by 沉默王二</div>
+  <div class="footer-copy">Built with Java 17</div>
 </footer>
 
 <script>
@@ -984,9 +982,9 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 // Terminal animation
 const desktopLines = [
   { t: '', d: 0 },
-  { t: '   <span class="t-logo">██████████</span>    <span class="t-strong">PaiCLI</span> <span class="t-pi">π</span>  <span class="t-dim">v16.1.0</span>', d: 0 },
-  { t: '   <span class="t-logo">  ██  ██</span>    <span class="t-dim">Model deepseek-v4-pro (deepseek)</span>', d: 80 },
-  { t: '   <span class="t-logo">  ██  ██</span>    <span class="t-dim">MCP 5/5 · 63 tools · 5/5 skills · ReAct</span>', d: 160 },
+  { t: '   <span class="t-strong">CodeHarness</span> <span class="t-dim">v16.1.0</span>', d: 0 },
+  { t: '   <span class="t-dim">Model deepseek-v4-pro (deepseek)</span>', d: 80 },
+  { t: '   <span class="t-dim">MCP 5/5 · 63 tools · 5/5 skills · ReAct</span>', d: 160 },
   { t: '   <span class="t-logo">  ██  ██</span>    <span class="t-dim">ReAct · Plan · MCP · Browser · Image · Tools · Memory · RAG</span>', d: 240 },
   { t: '   <span class="t-logo">  ██  ██</span>', d: 320 },
   { t: '', d: 450 },
@@ -1008,9 +1006,9 @@ const desktopLines = [
 
 const mobileLines = [
   { t: '', d: 0 },
-  { t: ' <span class="t-logo">██████████</span>  <span class="t-strong">PaiCLI</span> <span class="t-pi">π</span> <span class="t-dim">v16.1.0</span>', d: 0 },
-  { t: ' <span class="t-logo">  ██  ██</span>  <span class="t-dim">deepseek-v4-pro</span>', d: 80 },
-  { t: ' <span class="t-logo">  ██  ██</span>  <span class="t-dim">MCP 5/5 · 63 tools</span>', d: 160 },
+  { t: ' <span class="t-strong">CodeHarness</span> <span class="t-dim">v16.1.0</span>', d: 0 },
+  { t: ' <span class="t-dim">deepseek-v4-pro</span>', d: 80 },
+  { t: ' <span class="t-dim">MCP 5/5 · 63 tools</span>', d: 160 },
   { t: ' <span class="t-logo">  ██  ██</span>  <span class="t-dim">5/5 skills · ReAct</span>', d: 240 },
   { t: ' <span class="t-logo">  ██  ██</span>  <span class="t-dim">Plan · MCP · Browser · RAG</span>', d: 320 },
   { t: '', d: 450 },

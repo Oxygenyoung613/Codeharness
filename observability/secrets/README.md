@@ -8,6 +8,6 @@ Set-Content -NoNewline observability/secrets/paicli_runtime_metrics_key 'replace
 Set-Content -NoNewline observability/secrets/grafana_admin_password 'replace-with-a-strong-grafana-password'
 ```
 
-`paicli_runtime_api_key` protects PaiCLI's Runtime control plane. `paicli_runtime_metrics_key` protects only `GET /metrics` and is the sole PaiCLI credential mounted in Prometheus. Prometheus receives that read-only scrape secret; Grafana never receives either PaiCLI secret.
+`paicli_runtime_api_key` protects CodeHarness's Runtime control plane. `paicli_runtime_metrics_key` protects only `GET /metrics` and is the sole CodeHarness credential mounted in Prometheus. Prometheus receives that read-only scrape secret; Grafana never receives either CodeHarness secret.
 
 `grafana_admin_password` is supplied to Grafana using `GF_SECURITY_ADMIN_PASSWORD__FILE`. Do not commit any of these files, copy them into images, or paste them into dashboards, alert rules, screenshots, or benchmark reports.

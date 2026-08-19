@@ -21,7 +21,7 @@ public final class WorkflowSchemaMigrator {
     public void migrate(Connection connection) throws SQLException {
         int current = userVersion(connection);
         if (current > MIGRATIONS.size()) {
-            throw new SQLException("Workflow database schema is newer than this PaiCLI build: " + current);
+            throw new SQLException("Workflow database schema is newer than this CodeHarness build: " + current);
         }
         for (int index = current; index < MIGRATIONS.size(); index++) {
             apply(connection, index + 1, MIGRATIONS.get(index));

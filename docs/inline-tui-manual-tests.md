@@ -9,7 +9,7 @@
 ## 0. 启动前置
 
 ```bash
-cd /Users/itwanger/Documents/GitHub/paicli
+cd /Users/developer/Documents/GitHub/codeharness
 mvn -q clean package -DskipTests
 ```
 
@@ -27,7 +27,7 @@ java -jar target/paicli-1.0-SNAPSHOT.jar
 ```
 
 **预期**：
-- Banner 显示简洁的 `PaiCLI v16.1.0` 开屏，不带右侧盒线边框
+- Banner 显示简洁的 `CodeHarness v16.1.0` 开屏，不带右侧盒线边框
 - 进入 JLine REPL，输入行由 LineReader 停在当前 transcript 位置，提示 `* `
 - **不进 alternate screen**（退出后 banner、对话历史还留在 terminal scrollback 里）
 - 输入行下方留 1 行间距后显示两行 inline 状态区：反色状态栏 + 操作提示行（用例 15 详细验证）
@@ -306,7 +306,7 @@ TERM=dumb java -jar target/paicli-1.0-SNAPSHOT.jar
 **预期**：等待输入时，LineReader 输入行下方留 1 行间距，然后紧跟两行 inline status，中间不能出现大段空白：
 ```
 *
- PaiCLI  idle  glm-5.1  ctx 0/200.0k  HITL OFF  MCP 4/4  Skill 2/2
+ CodeHarness  idle  glm-5.1  ctx 0/200.0k  HITL OFF  MCP 4/4  Skill 2/2
  Auto Model · / commands · @path/@image · Ctrl+O fold · ESC clear
 ```
 
@@ -339,7 +339,7 @@ TERM=dumb java -jar target/paicli-1.0-SNAPSHOT.jar
 
 **输入**：
 ```
-把 ROADMAP.md 第一行改成 "# PaiCLI 路线图（v16.1 测试）"
+把 ROADMAP.md 第一行改成 "# CodeHarness 路线图（v16.1 测试）"
 ```
 
 HITL 按 `y` 通过。**预期**对话流里出现：
@@ -347,8 +347,8 @@ HITL 按 `y` 通过。**预期**对话流里出现：
 ```
 📝 ROADMAP.md
 @@ -1,N +1,N @@
-- # PaiCLI ROADMAP（原标题）
-+ # PaiCLI 路线图（v16.1 测试）
+- # CodeHarness ROADMAP（原标题）
++ # CodeHarness 路线图（v16.1 测试）
   ...（上下文行）
 ```
 

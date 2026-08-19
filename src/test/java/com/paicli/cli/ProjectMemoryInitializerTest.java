@@ -15,9 +15,9 @@ class ProjectMemoryInitializerTest {
     Path tempDir;
 
     @Test
-    void generatesConcisePaiCliProjectMemory() throws Exception {
-        Files.writeString(tempDir.resolve("README.md"), "# PaiCLI\n\nJava Agent CLI");
-        Files.writeString(tempDir.resolve("AGENTS.md"), "项目名：PaiCLI\n改命令入口要联动");
+    void generatesConciseCodeHarnessProjectMemory() throws Exception {
+        Files.writeString(tempDir.resolve("README.md"), "# CodeHarness\n\nJava Agent CLI");
+        Files.writeString(tempDir.resolve("AGENTS.md"), "项目名：CodeHarness\n改命令入口要联动");
         Files.writeString(tempDir.resolve("pom.xml"), "<project></project>");
 
         ProjectMemoryInitializer.InitResult result = ProjectMemoryInitializer.initialize(tempDir, false);
@@ -25,7 +25,7 @@ class ProjectMemoryInitializerTest {
         String content = Files.readString(tempDir.resolve("PAI.md"));
         assertTrue(result.written());
         assertTrue(content.contains("# PAI.md"));
-        assertTrue(content.contains("PaiCLI 是面向商业使用的 Java Agent CLI 产品"));
+        assertTrue(content.contains("CodeHarness 是面向代码任务的 Java Agent Runtime"));
         assertTrue(content.contains("mvn test -Pquick"));
         assertTrue(content.contains("不要为某个模式创建孤立能力"));
         assertTrue(content.lines().count() < 45, content);
@@ -43,7 +43,7 @@ class ProjectMemoryInitializerTest {
 
     @Test
     void forceOverwritesExistingFile() throws Exception {
-        Files.writeString(tempDir.resolve("README.md"), "# PaiCLI\n");
+        Files.writeString(tempDir.resolve("README.md"), "# CodeHarness\n");
         Files.writeString(tempDir.resolve("PAI.md"), "existing");
 
         ProjectMemoryInitializer.InitResult result = ProjectMemoryInitializer.initialize(tempDir, true);

@@ -85,8 +85,8 @@ final class ProjectMemoryInitializer {
         List<String> pitfalls = new ArrayList<>();
         List<String> donts = new ArrayList<>();
 
-        if (combined.contains("paicli")) {
-            description = "PaiCLI 是面向商业使用的 Java Agent CLI 产品，对标 Claude Code；主路径是 ReAct、Plan-and-Execute、Multi-Agent 三套执行模式。";
+        if (combined.contains("codeharness") || combined.contains("paicli")) {
+            description = "CodeHarness 是面向代码任务的 Java Agent Runtime；主路径是 ReAct、Plan-and-Execute、Multi-Agent 三套执行模式。";
             commands = List.of(
                     "构建：`mvn clean package` 默认跳过测试，优先产出可手工验收 jar。",
                     "常规回归：`mvn test -Pquick`；TUI 相关跑 `mvn test -Pphase16-smoke`。",

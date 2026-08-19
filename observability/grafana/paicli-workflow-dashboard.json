@@ -43,8 +43,8 @@
       "id": 4,
       "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "textMode": "auto"},
       "targets": [{"expr": "max(up{job=\"paicli\"})", "legendFormat": "target", "refId": "A"}],
-      "title": "PaiCLI scrape target",
-      "description": "Prometheus reachability of the authenticated PaiCLI /metrics endpoint.",
+      "title": "CodeHarness scrape target",
+      "description": "Prometheus reachability of the authenticated CodeHarness /metrics endpoint.",
       "type": "stat"
     },
     {
@@ -134,7 +134,7 @@
   "templating": {"list": []},
   "time": {"from": "now-1h", "to": "now"},
   "timezone": "browser",
-  "title": "PaiCLI Reliable Workflow — Terminal Outcomes",
+  "title": "CodeHarness Reliable Workflow — Terminal Outcomes",
   "uid": "paicli-workflow",
   "version": 2
 }

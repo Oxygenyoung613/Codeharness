@@ -1,6 +1,6 @@
 # 可靠工作流状态机与 Artifact Gate
 
-PaiCLI 的 `com.paicli.workflow` 包提供独立于现有 `ExecutionPlan` 和
+CodeHarness 的 `com.paicli.workflow` 包提供独立于现有 `ExecutionPlan` 和
 `DurableTaskManager` 的可靠执行层，并已接入 `/workflow` CLI。现有 `/plan` 默认仍使用旧执行器，
 避免静默改变重试/审批语义；设置 `PAICLI_DURABLE_PLAN=true` 或
 `-Dpaicli.durable.plan=true` 后可显式切换到可靠引擎。
@@ -76,7 +76,7 @@ Path project = Path.of("/absolute/project");
 WorkflowStore store = SqliteWorkflowStore.openDefault(project);
 SideGitManager sideGit = new SideGitManager(project);
 StepExecutor executor = context -> {
-    // 调用 PaiCLI 单步骤能力；返回值只是执行摘要，不是可信验证证据。
+    // 调用 CodeHarness 单步骤能力；返回值只是执行摘要，不是可信验证证据。
     return StepExecutionOutcome.completed("action finished");
 };
 

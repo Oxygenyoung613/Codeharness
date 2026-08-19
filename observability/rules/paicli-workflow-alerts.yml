@@ -7,8 +7,8 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: PaiCLI metrics target is down
-          description: Prometheus cannot scrape the authenticated PaiCLI /metrics endpoint for at least two minutes.
+          summary: CodeHarness metrics target is down
+          description: Prometheus cannot scrape the authenticated CodeHarness /metrics endpoint for at least two minutes.
 
       - alert: PaiCliWorkflowTerminalFailureRateHigh
         expr: >-
@@ -18,7 +18,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: PaiCLI terminal workflow failure ratio is high
+          summary: CodeHarness terminal workflow failure ratio is high
           description: More than 5% of terminal workflows have failed for ten minutes.
 
       - alert: PaiCliWorkflowDurationP95High
@@ -29,7 +29,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: PaiCLI workflow P95 latency is high
+          summary: CodeHarness workflow P95 latency is high
           description: Workflow P95 duration exceeds 30 seconds for ten minutes.
 
       - alert: PaiCliWorkflowDurationP99High
@@ -40,7 +40,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: PaiCLI workflow P99 latency is high
+          summary: CodeHarness workflow P99 latency is high
           description: Workflow P99 duration exceeds 60 seconds for ten minutes.
 
       - alert: PaiCliGateInterventionRateHigh
@@ -50,7 +50,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: PaiCLI Artifact Gate intervention rate is high
+          summary: CodeHarness Artifact Gate intervention rate is high
           description: Artifact Gate retry or manual-approval decisions exceed 0.1 decisions per second for ten minutes.
 
       - alert: PaiCliRecoveryFailed
@@ -59,7 +59,7 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: PaiCLI workflow recovery has failed
+          summary: CodeHarness workflow recovery has failed
           description: At least one recovery attempt has failed during the last five minutes.
 
       - alert: PaiCliSqliteBusyRetryRateHigh
@@ -68,7 +68,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: PaiCLI SQLite BUSY retry rate is high
+          summary: CodeHarness SQLite BUSY retry rate is high
           description: SQLite BUSY retries exceed one retry per second for ten minutes.
 
       - alert: PaiCliLlmErrorOrTimeoutRateHigh
@@ -78,5 +78,5 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: PaiCLI LLM error or timeout rate is high
+          summary: CodeHarness LLM error or timeout rate is high
           description: LLM errors or timeouts exceed 0.1 requests per second for ten minutes.

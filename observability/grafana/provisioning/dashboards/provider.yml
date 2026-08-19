@@ -1,9 +1,9 @@
 apiVersion: 1
 
 providers:
-  - name: PaiCLI
+  - name: CodeHarness
     orgId: 1
-    folder: PaiCLI
+    folder: CodeHarness
     type: file
     disableDeletion: true
     editable: false

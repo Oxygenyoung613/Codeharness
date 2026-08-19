@@ -1,11 +1,11 @@
-# PaiCLI 秋招项目演示指南
+# CodeHarness 秋招项目演示指南
 
-这份文档面向代码评审和技术面试，目标是在 5～10 分钟内展示 PaiCLI 不只是“大模型 API
+这份文档面向代码评审和技术面试，目标是在 5～10 分钟内展示 CodeHarness 不只是“大模型 API
 封装”，而是一套具有持久化、恢复、确定性验收和可观测能力的 Agent Runtime。
 
 ## 一句话定位
 
-PaiCLI 使用 Java 17 实现 ReAct、Plan-and-Execute 与 Planner-Worker-Reviewer 执行模式，并以
+CodeHarness 使用 Java 17 实现 ReAct、Plan-and-Execute 与 Planner-Worker-Reviewer 执行模式，并以
 SQLite 步骤状态机、Side-Git 快照、Artifact Contract 和确定性 Gate 为长任务提供断点续跑与
 防错误完成能力。
 

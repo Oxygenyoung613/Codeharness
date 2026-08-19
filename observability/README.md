@@ -1,6 +1,6 @@
-# PaiCLI Observability
+# CodeHarness Observability
 
-This directory contains the Prometheus/Grafana assets for the reliable-workflow runtime. PaiCLI exposes authenticated Prometheus text metrics at `GET /metrics`; Prometheus stores and evaluates them, and Grafana renders the provisioned dashboard.
+This directory contains the Prometheus/Grafana assets for the reliable-workflow runtime. CodeHarness exposes authenticated Prometheus text metrics at `GET /metrics`; Prometheus stores and evaluates them, and Grafana renders the provisioned dashboard.
 
 The dashboard is a live operational view. Historical benchmark figures remain in [`../benchmarks/results/benchmark-2026-08.md`](../benchmarks/results/benchmark-2026-08.md), not in the dashboard.
 
@@ -20,7 +20,7 @@ An idle process has no workflow samples. Empty workflow panels mean “no matchi
 
 ## One-command Docker Compose demo
 
-Prerequisites: Docker Compose v2 and a PaiCLI build that supports `PAICLI_RUNTIME_BIND_ADDRESS=0.0.0.0`. The Compose profile does not configure an LLM credential; the Runtime must therefore start in its documented degraded mode so `/metrics`, health, and read-only workflow endpoints remain available.
+Prerequisites: Docker Compose v2 and a CodeHarness build that supports `PAICLI_RUNTIME_BIND_ADDRESS=0.0.0.0`. The Compose profile does not configure an LLM credential; the Runtime must therefore start in its documented degraded mode so `/metrics`, health, and read-only workflow endpoints remain available.
 
 1. Create local secret files as documented in [`secrets/README.md`](secrets/README.md).
 2. From `paicli-main`, start the stack:
@@ -37,15 +37,15 @@ Prerequisites: Docker Compose v2 and a PaiCLI build that supports `PAICLI_RUNTIM
 
    The `paicli` target must report `health: "up"` after the first scrape interval.
 
-4. Open Grafana at `http://127.0.0.1:3000`, sign in as `admin`, and use the password from `observability/secrets/grafana_admin_password`. The **PaiCLI / PaiCLI Reliable Workflow — Terminal Outcomes** dashboard is provisioned automatically.
+4. Open Grafana at `http://127.0.0.1:3000`, sign in as `admin`, and use the password from `observability/secrets/grafana_admin_password`. The **CodeHarness / CodeHarness Reliable Workflow — Terminal Outcomes** dashboard is provisioned automatically.
 
 The Compose topology is intentionally self-contained:
 
 ```text
-PaiCLI container -- authenticated /metrics --> Prometheus container --> Grafana container
+CodeHarness container -- authenticated /metrics --> Prometheus container --> Grafana container
 ```
 
-PaiCLI does not publish its Runtime API port to the host in this profile. The container health check deliberately calls authenticated `/health/live`; it validates process/API reachability, not workflow readiness. Prometheus receives only the separate metrics credential. Expose the control plane only behind an explicit API gateway/TLS policy; Grafana has no access to either PaiCLI key.
+CodeHarness does not publish its Runtime API port to the host in this profile. The container health check deliberately calls authenticated `/health/live`; it validates process/API reachability, not workflow readiness. Prometheus receives only the separate metrics credential. Expose the control plane only behind an explicit API gateway/TLS policy; Grafana has no access to either CodeHarness key.
 
 Stop the stack while preserving its named volumes:
 
@@ -61,7 +61,7 @@ docker compose -f observability/docker-compose.yml down -v
 
 ## Host-native development topology
 
-For local development without Docker, start PaiCLI and run Prometheus on the same host:
+For local development without Docker, start CodeHarness and run Prometheus on the same host:
 
 ```powershell
 $env:PAICLI_RUNTIME_API_KEY = 'replace-with-a-local-secret'

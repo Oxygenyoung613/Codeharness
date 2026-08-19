@@ -1,0 +1,82 @@
+groups:
+  - name: paicli-workflow
+    rules:
+      - alert: PaiCliMetricsTargetDown
+        expr: up{job="paicli"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: PaiCLI metrics target is down
+          description: Prometheus cannot scrape the authenticated PaiCLI /metrics endpoint for at least two minutes.
+
+      - alert: PaiCliWorkflowTerminalFailureRateHigh
+        expr: >-
+          sum(rate(paicli_workflow_duration_seconds_count{outcome="failed"}[5m]))
+          / clamp_min(sum(rate(paicli_workflow_duration_seconds_count[5m])), 1e-9) > 0.05
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: PaiCLI terminal workflow failure ratio is high
+          description: More than 5% of terminal workflows have failed for ten minutes.
+
+      - alert: PaiCliWorkflowDurationP95High
+        expr: >-
+          histogram_quantile(0.95,
+          sum by (le) (rate(paicli_workflow_duration_seconds_bucket[5m]))) > 30
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: PaiCLI workflow P95 latency is high
+          description: Workflow P95 duration exceeds 30 seconds for ten minutes.
+
+      - alert: PaiCliWorkflowDurationP99High
+        expr: >-
+          histogram_quantile(0.99,
+          sum by (le) (rate(paicli_workflow_duration_seconds_bucket[5m]))) > 60
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: PaiCLI workflow P99 latency is high
+          description: Workflow P99 duration exceeds 60 seconds for ten minutes.
+
+      - alert: PaiCliGateInterventionRateHigh
+        expr: >-
+          sum(rate(paicli_gate_decisions_total{decision=~"retry|manual_approval"}[5m])) > 0.1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: PaiCLI Artifact Gate intervention rate is high
+          description: Artifact Gate retry or manual-approval decisions exceed 0.1 decisions per second for ten minutes.
+
+      - alert: PaiCliRecoveryFailed
+        expr: sum(rate(paicli_workflow_recovery_total{outcome="failed"}[5m])) > 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: PaiCLI workflow recovery has failed
+          description: At least one recovery attempt has failed during the last five minutes.
+
+      - alert: PaiCliSqliteBusyRetryRateHigh
+        expr: sum(rate(paicli_sqlite_busy_retries_total[5m])) > 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: PaiCLI SQLite BUSY retry rate is high
+          description: SQLite BUSY retries exceed one retry per second for ten minutes.
+
+      - alert: PaiCliLlmErrorOrTimeoutRateHigh
+        expr: >-
+          sum(rate(paicli_llm_duration_seconds_count{outcome=~"error|timeout"}[5m])) > 0.1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: PaiCLI LLM error or timeout rate is high
+          description: LLM errors or timeouts exceed 0.1 requests per second for ten minutes.

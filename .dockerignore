@@ -1,0 +1,15 @@
+# Keep local credentials, state and build output out of the Docker build context.
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+target
+.paicli
+observability/secrets/*
+!observability/secrets/.gitignore
+!observability/secrets/README.md
+*.log
+reports
+output
+demo/**/target
